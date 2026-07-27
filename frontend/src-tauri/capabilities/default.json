@@ -1,0 +1,22 @@
+{
+  "$schema": "../gen/schemas/capability.json",
+  "identifier": "default",
+  "description": "Default permissions for the frontend",
+  "windows": ["*"],
+  "permissions": [
+    "core:default",
+    "core:window:default",
+    "dialog:default",
+    "dialog:allow-open",
+    "shell:default",
+    {
+      "identifier": "shell:allow-open",
+      "allow": [
+        {
+          "url": "^.+"
+        }
+      ]
+    },
+    "global-shortcut:default"
+  ]
+}

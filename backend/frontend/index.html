@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOLM Desktop Search</title>
+  <!-- Google Fonts Outfit & JetBrains Mono for Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="spotlight-container">
+    <!-- Header search bar -->
+    <header class="search-header">
+      <div class="search-icon-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <input type="text" id="search-input" placeholder="Search files, folders or ask anything..." autocomplete="off" autofocus>
+      <div class="close-badge">Esc to hide</div>
+    </header>
+
+    <!-- Main Chat Workspace -->
+    <main class="chat-workspace">
+      <!-- Quick suggestions (shown when chat history is empty) -->
+      <div id="suggestions" class="suggestions-grid">
+        <div class="suggestion-card" onclick="quickSearch('List python files in the project')">
+          <div class="suggestion-title">List Python Files</div>
+          <div class="suggestion-desc">Show all Python source code files</div>
+        </div>
+        <div class="suggestion-card" onclick="quickSearch('Explain how the database session is configured')">
+          <div class="suggestion-title">DB Session Config</div>
+          <div class="suggestion-desc">Explain session setup and code</div>
+        </div>
+        <div class="suggestion-card" onclick="quickSearch('Do I have any duplicate files?')">
+          <div class="suggestion-title">Duplicate Check</div>
+          <div class="suggestion-desc">Find duplicates based on file hash</div>
+        </div>
+        <div class="suggestion-card" onclick="quickSearch('Show folders unused for a year')">
+          <div class="suggestion-title">Clean Up Folders</div>
+          <div class="suggestion-desc">Find directories with no access in 365 days</div>
+        </div>
+      </div>
+
+      <!-- Scrollable Message List -->
+      <div id="chat-messages" class="chat-messages"></div>
+    </main>
+
+    <!-- Footer status bar -->
+    <footer class="spotlight-footer">
+      <div class="status-left">
+        <span class="status-dot"></span>
+        <span id="pipeline-status">FOLM Core Active</span>
+      </div>
+      <div class="status-right">
+        <span>Powered by Qwen & Qdrant</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
