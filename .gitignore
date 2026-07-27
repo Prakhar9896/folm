@@ -1,0 +1,42 @@
+# ── Python ───────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Virtual environments ─────────────────────────────────────────────────
+venv/
+.venv/
+env/
+
+# ── Secrets / environment ────────────────────────────────────────────────
+.env
+*.env
+!.env.example
+
+# ── Logs ─────────────────────────────────────────────────────────────────
+*.log
+
+# ── Node / frontend ──────────────────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+
+# ── Tauri / Rust build artifacts ─────────────────────────────────────────
+**/target/
+Cargo.lock
+
+# ── Vector DB / runtime data (not source) ────────────────────────────────
+qdrant/
+storage/
+snapshots/
+data/
+.qdrant-initialized
+
+# ── OS / editor ──────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
